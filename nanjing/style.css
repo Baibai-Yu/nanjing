@@ -1,0 +1,254 @@
+/* 基础设置与通用样式 */
+body {
+    font-family: 'PingFang SC', 'Microsoft YaHei', 'SimSun', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f0f0f0; /* 轻微的灰色背景 */
+    color: #333;
+    line-height: 1.6; /* 增加行高以提高可读性 */
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #c00; /* 鼠标悬停时变为深红色 */
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* 页眉 (Header) 样式 */
+header {
+    background-color: #a00; /* 醒目的红色 */
+    color: #fff;
+    padding: 20px 0;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    position: sticky; /* 导航栏固定在顶部 */
+    top: 0;
+    z-index: 100;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.5em;
+    font-weight: bold;
+}
+
+nav a {
+    margin: 0 15px;
+    font-size: 1.2em;
+    font-weight: 500;
+}
+
+nav a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+.my-text {
+  /* 使用 margin-left 和 margin-right 分别调整 */
+  margin-left: 450px;
+  margin-right: 450px;
+}
+
+
+/* 焦点图 (Hero Section) 样式 */
+#hero {
+    height: 100vh; /* 全屏高度 */
+    background: url('background.png') no-repeat center center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+}
+
+#hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(170, 0, 0, 0.5); /* 半透明红色叠加层 */
+    z-index: 1;
+}
+
+#hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 20px;
+}
+
+#hero h2 {
+    font-size: 4em;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* 内容区块通用样式 */
+section {
+    padding: 30px 0;
+    text-align: center;
+}
+
+section h2 {
+    font-size: 2.5em;
+    margin-bottom: 40px;
+    color: #a00;
+    position: relative;
+    display: inline-block;
+}
+
+section h2::after {
+    content: '';
+    display: block;
+    width: 60%;
+    height: 4px;
+    background-color: #a00;
+    margin: 10px auto 0;
+}
+/* 轮播图*/
+.carousel-container {
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+}
+
+.slides {
+    display: flex;
+    position: relative;
+    width: 100%;
+}
+
+.slide {
+    width: 100%;
+    height: auto;
+    display: none; /* 默认隐藏所有图片 */
+    transition: opacity 1s ease; /* 关键：淡入淡出动画 */
+    opacity: 0;
+}
+
+.slide.active {
+    display: block; /* 仅显示激活的图片 */
+    opacity: 1;
+}
+
+.carousel-nav {
+    position: absolute;
+    top: 50%;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    transform: translateY(-50%);
+    z-index: 10;
+}
+
+.nav-button {
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+}
+
+/* 文本线框 */
+.framed-text {
+    border: 2px solid #333; /* 2px 的实线，颜色为深灰色 */
+    padding: 15px;         /* 边框和文字之间的内边距 */
+    border-radius: 8px;    /* 边框的圆角 */
+    margin: 20px 300px;        /* 外边距，让这个区块与其他内容有间隔 */
+}
+
+.pic {
+    max-width: 100%;  /* 关键：图片的最大宽度不超过父容器 */
+    height: auto;     /* 关键：高度自动调整，保持图片原始比例 */
+    display: block;   /* 可选：将图片设置为块级元素，以消除可能出现的底部空白 */
+}
+
+/* 红色景点 (Spots Section) 样式 */
+#spots .container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px; /* 卡片之间的间距 */
+    justify-content: center;
+}
+
+.spot-card {
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    width: 350px;
+    text-align: left;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.spot-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.spot-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.spot-card h3 {
+    font-size: 1.5em;
+    padding: 15px;
+    margin: 0;
+}
+
+.spot-card p {
+    padding: 0 15px 15px;
+    margin: 0;
+    color: #666;
+}
+
+/* 地图 (Map Section) 样式 */
+#map-container {
+    width: 100%;
+    height: 600px;
+}
+
+/* 页脚 (Footer) 样式 */
+footer {
+    background-color: #333;
+    color: #fff;
+    text-align: center;
+    padding: 20px 0;
+    font-size: 0.9em;
+}
+
+/* 响应式设计 - 针对小屏幕设备 */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2em;
+    }
+
+    nav a {
+        display: block;
+        margin: 10px 0;
+    }
+
+    #hero h2 {
+        font-size: 2.5em;
+    }
+
+    section {
+        padding: 40px 0;
+    }
+}
